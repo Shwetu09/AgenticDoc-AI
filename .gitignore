@@ -1,0 +1,32 @@
+# Virtual Environment
+venv/
+env/
+.venv/
+ENV/
+
+# Environment Variables (Secrets)
+.env
+*.env
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Output Documents (Generated Files)
+app/generated_docs/*.docx
+!app/generated_docs/.gitkeep
+
+# IDE Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS Generated Files
+.DS_Store
+Thumbs.db

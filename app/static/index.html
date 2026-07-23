@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluid AI - Autonomous Document Generation Agent</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: rgba(18, 24, 38, 0.75);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.12) 0%, transparent 40%);
+            background-attachment: fixed;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navbar */
+        header {
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 13, 22, 0.8);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-badge {
+            font-size: 0.75rem;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+        }
+
+        .dot-online {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success);
+        }
+
+        .btn-docs {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            transition: all 0.2s;
+        }
+
+        .btn-docs:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hero Header */
+        .hero {
+            text-align: center;
+            margin: 40px 0 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Input Section Card */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            margin-bottom: 30px;
+        }
+
+        .input-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .input-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preset-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .presets-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .preset-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        .prompt-textarea {
+            width: 100%;
+            height: 120px;
+            background: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: none;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .prompt-textarea:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.25);
+        }
+
+        .submit-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+        .btn-generate {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* --- Live Agent Stepper & Tracker --- */
+        .tracker-box {
+            display: none;
+            padding: 30px;
+            background: rgba(18, 24, 38, 0.85);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .tracker-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-pulse {
+            width: 10px;
+            height: 10px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #8b5cf6;
+            animation: pulseGlow 1.2s infinite ease-in-out alternate;
+        }
+
+        @keyframes pulseGlow {
+            from { transform: scale(0.9); opacity: 0.7; }
+            to { transform: scale(1.3); opacity: 1; box-shadow: 0 0 20px #ec4899; }
+        }
+
+        .timer-badge {
+            font-family: monospace;
+            font-size: 0.9rem;
+            background: rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        /* 4-Step Stepper Grid */
+        .stepper-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 850px) {
+            .stepper-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .stepper-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-card {
+            background: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            opacity: 0.5;
+        }
+
+        .step-card.active {
+            opacity: 1;
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .step-card.completed {
+            opacity: 1;
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .step-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .step-icon-box {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+        }
+
+        .step-card.active .step-icon-box {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .step-card.completed .step-icon-box {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .step-status-icon {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .step-card.active .step-status-icon {
+            color: #ec4899;
+            animation: spin 1.5s linear infinite;
+        }
+
+        .step-card.completed .step-status-icon {
+            color: var(--success);
+        }
+
+        .step-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Activity Console ticker */
+        .live-console {
+            background: rgba(9, 13, 22, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #38bdf8;
+        }
+
+        .console-icon {
+            color: #8b5cf6;
+            font-size: 1rem;
+        }
+
+        .console-msg {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Results Output Section */
+        .results-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .pipeline-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+        }
+
+        .card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .meta-tag {
+            background: rgba(6, 182, 212, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .task-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .task-item {
+            background: rgba(9, 13, 22, 0.5);
+            border: 1px solid var(--card-border);
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .task-num {
+            background: rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .assumptions-box {
+            margin-top: 16px;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 10px;
+            padding: 12px 14px;
+        }
+
+        .assumptions-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .assumptions-list {
+            font-size: 0.82rem;
+            color: #d1d5db;
+            padding-left: 18px;
+            line-height: 1.5;
+        }
+
+        /* Reflection Metrics */
+        .metric-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            background: rgba(9, 13, 22, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-val {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--success);
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .feedback-box {
+            background: rgba(9, 13, 22, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Document Download Card */
+        .download-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(236, 72, 153, 0.08) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .download-icon {
+            font-size: 3rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .download-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .download-path {
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: #a5b4fc;
+            background: rgba(9, 13, 22, 0.6);
+            padding: 6px 14px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(165, 180, 252, 0.2);
+        }
+
+        .btn-download {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+            transition: all 0.25s;
+            text-decoration: none;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            background: #059669;
+            box-shadow: 0 12px 25px rgba(16, 185, 129, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container nav-content">
+            <div class="logo-group">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div>
+                    <span class="logo-title">Fluid AI Agent</span>
+                    <span class="logo-badge">v1.0 Autonomous</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <div class="status-pill">
+                    <span class="dot-online"></span>
+                    <span>API Ready</span>
+                </div>
+                <a href="/docs" target="_blank" class="btn-docs">
+                    <i class="fa-solid fa-code"></i> API Docs
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Autonomous <span>Executive Document</span> Generator</h1>
+            <p>Enter a natural language goal. The multi-agent pipeline will autonomously plan tasks, generate sections, audit document quality, and output a formatted Word (.docx) file.</p>
+        </section>
+
+        <!-- Main Form Card -->
+        <div class="card">
+            <div class="input-label-row">
+                <label for="requestInput" class="input-label">
+                    <i class="fa-solid fa-wand-magic-sparkles" style="color: #8b5cf6;"></i>
+                    Document Request & Prompt
+                </label>
+            </div>
+
+            <div class="preset-title">Or choose a sample request preset:</div>
+            <div class="presets-row">
+                <button type="button" class="preset-btn" onclick="setPreset(1)">
+                    📋 AI Hospital System Proposal
+                </button>
+                <button type="button" class="preset-btn" onclick="setPreset(2)">
+                    🏗️ SaaS Customer Support Tech Architecture
+                </button>
+                <button type="button" class="preset-btn" onclick="setPreset(3)">
+                    🔒 Enterprise Fintech Security Audit
+                </button>
+            </div>
+
+            <textarea id="requestInput" class="prompt-textarea" placeholder="e.g., Create a project proposal for an AI Hospital Management System with budget estimates, technical stack, and compliance strategy..."></textarea>
+
+            <div class="submit-row">
+                <button id="btnGenerate" class="btn-generate" onclick="generateDocument()">
+                    <i class="fa-solid fa-bolt"></i>
+                    Generate Document
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Live Agent Execution Stepper -->
+        <div id="trackerBox" class="tracker-box">
+            <div class="tracker-header">
+                <div class="tracker-title">
+                    <div class="live-pulse"></div>
+                    <span>Multi-Agent Pipeline Executing...</span>
+                </div>
+                <div id="timerBadge" class="timer-badge">Elapsed: 0.0s</div>
+            </div>
+
+            <div class="stepper-grid">
+                <!-- Step 1: Planner -->
+                <div id="stepCard1" class="step-card active">
+                    <div class="step-head">
+                        <div class="step-icon-box">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <i id="stepStatus1" class="fa-solid fa-spinner step-status-icon"></i>
+                    </div>
+                    <div class="step-name">1. Planner Agent</div>
+                    <div class="step-desc">Decomposing goal & creating TODO task list...</div>
+                </div>
+
+                <!-- Step 2: Executor -->
+                <div id="stepCard2" class="step-card">
+                    <div class="step-head">
+                        <div class="step-icon-box">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <i id="stepStatus2" class="fa-solid fa-circle-notch step-status-icon"></i>
+                    </div>
+                    <div class="step-name">2. Executor Agent</div>
+                    <div class="step-desc">Drafting sections, metrics & data tables...</div>
+                </div>
+
+                <!-- Step 3: Reflection -->
+                <div id="stepCard3" class="step-card">
+                    <div class="step-head">
+                        <div class="step-icon-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <i id="stepStatus3" class="fa-solid fa-circle-notch step-status-icon"></i>
+                    </div>
+                    <div class="step-name">3. Reflection Agent</div>
+                    <div class="step-desc">Auditing quality & self-correcting content...</div>
+                </div>
+
+                <!-- Step 4: Word Doc Engine -->
+                <div id="stepCard4" class="step-card">
+                    <div class="step-head">
+                        <div class="step-icon-box">
+                            <i class="fa-solid fa-file-word"></i>
+                        </div>
+                        <i id="stepStatus4" class="fa-solid fa-circle-notch step-status-icon"></i>
+                    </div>
+                    <div class="step-name">4. Doc Engine</div>
+                    <div class="step-desc">Rendering styled Word (.docx) file...</div>
+                </div>
+            </div>
+
+            <!-- Console Log Ticker -->
+            <div class="live-console">
+                <i class="fa-solid fa-terminal console-icon"></i>
+                <span id="consoleMsg" class="console-msg">[Planner Agent] Analyzing document request requirements...</span>
+            </div>
+        </div>
+
+        <!-- Results Output Section -->
+        <div id="resultsSection" class="results-section">
+            
+            <div class="pipeline-grid">
+                
+                <!-- Planner Card -->
+                <div class="card">
+                    <div class="card-header-row">
+                        <div class="card-title-group">
+                            <div class="step-icon">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <span class="card-title">1. Planner Agent Output</span>
+                        </div>
+                        <span id="docTypeTag" class="meta-tag">Project Proposal</span>
+                    </div>
+
+                    <div style="font-weight: 600; font-size: 0.95rem; margin-bottom: 12px;" id="docTitle">
+                        Document Title
+                    </div>
+
+                    <ul id="taskList" class="task-list">
+                        <!-- Dynamic plan tasks -->
+                    </ul>
+
+                    <div class="assumptions-box">
+                        <div class="assumptions-title">
+                            <i class="fa-solid fa-lightbulb"></i> Key Business Assumptions
+                        </div>
+                        <ul id="assumptionsList" class="assumptions-list">
+                            <!-- Dynamic assumptions -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Reflection Card -->
+                <div class="card">
+                    <div class="card-header-row">
+                        <div class="card-title-group">
+                            <div class="step-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">
+                                <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            </div>
+                            <span class="card-title">2. Reflection & QA Audit</span>
+                        </div>
+                        <span id="passedBadge" class="meta-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.3);">
+                            PASSED
+                        </span>
+                    </div>
+
+                    <div class="metric-banner">
+                        <div class="metric-item">
+                            <div id="qualityScore" class="metric-val">94/100</div>
+                            <div class="metric-label">Quality Score</div>
+                        </div>
+                        <div class="metric-item">
+                            <div id="repairAttempts" class="metric-val" style="color: var(--accent-cyan);">1</div>
+                            <div class="metric-label">Self-Heal Attempts</div>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 8px;">
+                        Quality Audit Feedback:
+                    </div>
+                    <div id="feedbackText" class="feedback-box">
+                        Document sections were reviewed for tone, technical detail, and formatting consistency.
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Download Output Card -->
+            <div class="card download-card">
+                <div class="download-icon">
+                    <i class="fa-solid fa-file-word"></i>
+                </div>
+                <div class="download-title">Executive Document Successfully Generated!</div>
+                <div id="docPathDisplay" class="download-path">app/generated_docs/document.docx</div>
+                <div>
+                    <a id="downloadBtn" href="#" class="btn-download">
+                        <i class="fa-solid fa-download"></i>
+                        Download Formatted Word Document (.docx)
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const PRESETS = {
+            1: "Create a project proposal for an AI Hospital Management System with executive summary, core architecture, budget breakdown table, and HIPAA compliance strategy.",
+            2: "Create a technical design and implementation plan for an AI customer support platform. The budget is limited, timeline is unclear, and requirements are missing. Make reasonable assumptions and produce a professional document.",
+            3: "Create a comprehensive enterprise security audit report for a Fintech mobile app covering OWASP vulnerability assessments, data encryption protocols, and incident response SLA tables."
+        };
+
+        function setPreset(num) {
+            document.getElementById('requestInput').value = PRESETS[num];
+        }
+
+        let timerInterval = null;
+        let progressSequenceTimeout = [];
+        let startTime = 0;
+
+        function startProgressTracker() {
+            const tracker = document.getElementById('trackerBox');
+            tracker.style.display = 'block';
+            tracker.scrollIntoView({ behavior: 'smooth' });
+
+            startTime = Date.now();
+            const timerBadge = document.getElementById('timerBadge');
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+                timerBadge.innerText = `Elapsed: ${elapsed}s`;
+            }, 100);
+
+            // Reset step states
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`stepCard${i}`);
+                const statusIcon = document.getElementById(`stepStatus${i}`);
+                card.className = 'step-card';
+                statusIcon.className = 'fa-solid fa-circle-notch step-status-icon';
+            }
+
+            // Step 1: Active
+            setStepActive(1, "[Planner Agent] Analyzing request, classifying document type & creating TODO execution tasks...");
+
+            // Schedule Step 2 after 3s
+            progressSequenceTimeout.push(setTimeout(() => {
+                setStepCompleted(1);
+                setStepActive(2, "[Executor Agent] Generating structured sections, quantitative budget tables & content...");
+            }, 3000));
+
+            // Schedule Step 3 after 8s
+            progressSequenceTimeout.push(setTimeout(() => {
+                setStepCompleted(2);
+                setStepActive(3, "[Reflection Agent] Auditing quality score, checking completeness & self-correcting weak sections...");
+            }, 8000));
+
+            // Schedule Step 4 after 14s
+            progressSequenceTimeout.push(setTimeout(() => {
+                setStepCompleted(3);
+                setStepActive(4, "[Docx Engine] Formatting paragraph styles, headers, tables & compiling Word document...");
+            }, 14000));
+        }
+
+        function setStepActive(stepNum, message) {
+            const card = document.getElementById(`stepCard${stepNum}`);
+            const icon = document.getElementById(`stepStatus${stepNum}`);
+            if (card) card.className = 'step-card active';
+            if (icon) icon.className = 'fa-solid fa-spinner step-status-icon';
+            if (message) document.getElementById('consoleMsg').innerText = message;
+        }
+
+        function setStepCompleted(stepNum) {
+            const card = document.getElementById(`stepCard${stepNum}`);
+            const icon = document.getElementById(`stepStatus${stepNum}`);
+            if (card) card.className = 'step-card completed';
+            if (icon) icon.className = 'fa-solid fa-circle-check step-status-icon';
+        }
+
+        function stopProgressTracker() {
+            clearInterval(timerInterval);
+            progressSequenceTimeout.forEach(t => clearTimeout(t));
+            progressSequenceTimeout = [];
+
+            // Mark all steps completed
+            for (let i = 1; i <= 4; i++) {
+                setStepCompleted(i);
+            }
+            document.getElementById('consoleMsg').innerText = "[Complete] Document generated & quality audit verified successfully!";
+        }
+
+        async function generateDocument() {
+            const prompt = document.getElementById('requestInput').value.trim();
+            if (!prompt) {
+                alert('Please enter a document request or choose a preset.');
+                return;
+            }
+
+            const btn = document.getElementById('btnGenerate');
+            const trackerBox = document.getElementById('trackerBox');
+            const results = document.getElementById('resultsSection');
+
+            btn.disabled = true;
+            results.style.display = 'none';
+
+            startProgressTracker();
+
+            try {
+                const response = await fetch('/agent', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ request: prompt })
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    throw new Error(errData.detail || 'Failed to process agent request.');
+                }
+
+                const data = await response.json();
+                stopProgressTracker();
+                renderResults(data);
+
+            } catch (err) {
+                clearInterval(timerInterval);
+                progressSequenceTimeout.forEach(t => clearTimeout(t));
+                trackerBox.style.display = 'none';
+                alert('Error: ' + err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function renderResults(data) {
+            // Render Document Type & Title
+            document.getElementById('docTypeTag').innerText = data.document_type || 'Document';
+            document.getElementById('docTitle').innerText = 'Document Type: ' + (data.document_type || 'Executive Report');
+
+            // Render Tasks
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+            (data.plan || []).forEach((taskStr, idx) => {
+                const li = document.createElement('li');
+                li.className = 'task-item';
+                li.innerHTML = `
+                    <div class="task-num">${idx + 1}</div>
+                    <div>${taskStr}</div>
+                `;
+                taskList.appendChild(li);
+            });
+
+            // Render Assumptions
+            const assumptionsList = document.getElementById('assumptionsList');
+            assumptionsList.innerHTML = '';
+            (data.assumptions || []).forEach(asmStr => {
+                const li = document.createElement('li');
+                li.innerText = asmStr;
+                assumptionsList.appendChild(li);
+            });
+
+            // Render Reflection Metrics
+            document.getElementById('qualityScore').innerText = `${data.quality_score}/100`;
+            document.getElementById('repairAttempts').innerText = data.repair_attempts || 0;
+            
+            const refl = data.reflection_summary || {};
+            const passed = refl.passed !== false;
+            const badge = document.getElementById('passedBadge');
+            badge.innerText = passed ? 'PASSED & VERIFIED' : 'REVIEWED';
+            
+            document.getElementById('feedbackText').innerText = refl.feedback || 'Document passed quality inspection with executive-grade output formatting.';
+
+            // Render Download Link
+            const fullPath = data.document_path || '';
+            const filename = fullPath.split(/[\/\\]/).pop();
+            
+            document.getElementById('docPathDisplay').innerText = fullPath;
+            document.getElementById('downloadBtn').href = `/download/${encodeURIComponent(filename)}`;
+
+            // Show results section smoothly below tracker
+            setTimeout(() => {
+                document.getElementById('resultsSection').style.display = 'block';
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            }, 400);
+        }
+    </script>
+</body>
+</html>
