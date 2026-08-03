@@ -50,8 +50,9 @@ class GeminiClient:
             self._client = None
 
     def generate_text(self, prompt: str, system_prompt: Optional[str] = None) -> str:
-        """Generate text using Gemini API with max token limit and 1 retry on error."""
-        max_attempts = 2
+        """Generate text using Gemini API with max token limit and adaptive retry backoff for rate limits."""
+        import re
+        max_attempts = 4
         last_exception = None
 
         for attempt in range(1, max_attempts + 1):
@@ -85,10 +86,25 @@ class GeminiClient:
 
             except Exception as e:
                 last_exception = e
+                err_str = str(e)
                 logger.warning(f"Gemini API attempt {attempt} failed: {e}")
                 if attempt < max_attempts:
-                    time.sleep(1.0)
-                    logger.info("Retrying Gemini API request...")
+                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
+                        # Extract exact retry delay requested by Gemini or default to 15s
+                        delay = 15.0
+                        match = re.search(r"retryDelay': '(\d+)s'", err_str)
+                        if match:
+                            delay = float(match.group(1)) + 1.0
+                        else:
+                            match2 = re.search(r"retry in (\d+(?:\.\d+)?)s", err_str, re.IGNORECASE)
+                            if match2:
+                                delay = float(match2.group(1)) + 1.0
+                        
+                        logger.info(f"Rate limit hit (429). Waiting {delay:.1f}s for free tier quota window to reset...")
+                        time.sleep(delay)
+                    else:
+                        time.sleep(2.0)
+                    logger.info(f"Retrying Gemini API request (Attempt {attempt + 1}/{max_attempts})...")
 
         logger.error(f"All {max_attempts} Gemini API attempts failed: {last_exception}")
         return self._generate_mock_llm_response(prompt, system_prompt)

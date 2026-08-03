@@ -100,7 +100,7 @@ cp .env.example .env
 ```
 Contents of `.env`:
 ```env
-GEMINI_API_KEY=AIzaSyAWbaOHTkmSIA0mJdTkO7HDjntGnJt7o3E
+GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
 APP_NAME="Fluid AI Autonomous Agent"
 DEBUG=True

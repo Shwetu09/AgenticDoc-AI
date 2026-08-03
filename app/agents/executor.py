@@ -108,7 +108,7 @@ Execute Section:
         logger.info(f"⚙️ [Executor Agent] Executing plan with {len(plan.tasks)} sections...")
         results_dict = {}
 
-        max_workers = min(len(plan.tasks), 6) if plan.tasks else 1
+        max_workers = 2 if plan.tasks else 1
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             futures = [
                 executor.submit(
