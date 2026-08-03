@@ -204,32 +204,6 @@ LLMs often generate incomplete sections, miss quantitative data, or produce inco
 
 ---
 
-## ⚖️ Engineering Tradeoff Discussion
-
-### Autonomous Planning vs. Deterministic Workflows
-
-- **Chosen Approach**: Hybrid Autonomous Agent (Dynamic Planning with Guardrails).
-- **Tradeoff**: Fully hardcoded workflows (e.g. static templates) are reliable but rigid. Fully autonomous agents can hallucinate execution tasks or drift from business goals.
-- **Decision**: We empowered the **Planner Agent** to dynamically determine document type, title, assumptions, and tasks while enforcing strict Pydantic schema guardrails (`PlannerOutput`, `PlanTask`) to maintain structural integrity.
-
----
-
-## 🎬 8-10 Minute Video Presentation Guide
-
-1. **Live Demo (3–4 min)**:
-   - Run `POST /agent` via Swagger UI (`/docs`) for standard and complex test cases.
-   - Show the terminal execution logs highlighting Planner -> Executor -> Reflection -> Word generation.
-   - Open generated `.docx` files in Microsoft Word to highlight titles, tables, and styling.
-2. **What You Built (2–3 min)**:
-   - Walk through the folder structure, FastAPI setup, and agent coordinator architecture.
-3. **Debugging Insight (1–2 min)**:
-   - Discuss handling raw LLM JSON outputs containing markdown code blocks (````json ... ````) and implementing `json_parser.py` with `orjson` and regex extraction.
-4. **Tradeoff Discussion (1–2 min)**:
-   - Explain Autonomous Planning vs Deterministic Workflows.
-
----
-
-## 🧪 Running Tests
 
 Execute the automated test suite:
 ```bash
